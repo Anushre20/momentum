@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blueprint - Momentum</title>
+    <link rel="stylesheet" href="style1.css">
+    <style>
+        /* Specific styles for Blueprint page */
+        
+        .main-content {
+            padding: 40px;
+        }
+
+        .header h1  {
+            color: var(--dark-text);
+        }
+
+        .header p {
+            color: var(--text-color);
+            max-width: 800px;
+        }
+
+        .todo-container {
+            margin-top: 30px;
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .todo-item {
+            display: grid;
+            grid-template-columns: 30px 1fr 150px 120px;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--secondary-color);
+        }
+        
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+
+        .todo-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .task-input, .deadline-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--secondary-color);
+            border-radius: 5px;
+        }
+
+        .reminders-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .reminders-btn:hover {
+            background-color: #8a8c7e;
+        }
+
+        /* Reminder Modal Styling */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        .modal-content {
+            background-color: var(--background-color);
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-btn:hover {
+            color: black;
+        }
+        .reminder-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .reminder-form input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--secondary-color);
+        }
+        .reminder-form button {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .reminder-form button:hover {
+            background-color: #8a8c7e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Sidebar (Consistent with Progress Hub) -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="momentum-logo.png" alt="Momentum Logo" class="logo-img">
+                <span class="logo-text">Momentum</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-btn">Progress Hub</a>
+                <a href="index2.html" class="nav-btn active">Blue Print</a>
+                <a href="index3.html" class="nav-btn">Flow Zone</a>
+                <a href="index4.html" class="nav-btn">Triumph</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content for Blueprint Page -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Welcome to your Blue Print!</h1>
+                <p>Your academic success starts here. The Blue Print is your personal command center for planning your studies. Organize all your academic tasks and topics, set deadlines, and create reminders. Check off each item as you complete it to see your progress and stay on track.</p>
+            </header>
+
+            <div class="todo-container">
+                <div class="todo-item-header">
+                    <span class="header-text">Check</span>
+                    <span class="header-text">Task</span>
+                    <span class="header-text">Deadline</span>
+                    <span class="header-text">Set Reminder</span>
+                </div>
+                <!-- To-Do items will be added here dynamically by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Reminder Modal -->
+    <div id="reminderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Set Reminder</h2>
+            <form class="reminder-form">
+                <label for="reminder-hours">Number of study hours:</label>
+                <input type="number" id="reminder-hours" min="1" required>
+                <button type="submit">Set Reminder</button>
+            </form>
+            <div class="current-reminders">
+                <h3>Current Reminders:</h3>
+                <ul id="reminders-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script2.js"></script>
+</body>
+</html>

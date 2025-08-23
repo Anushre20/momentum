@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triumph - Momentum</title>
+    <link rel="stylesheet" href="style1.css">
+    <style>
+        /* Triumph page specific styles */
+        .header {
+            text-align: left;
+        }
+
+        .triumph-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .triumph-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .triumph-card h2 {
+            text-align: center;
+            color: var(--dark-text);
+            margin-bottom: 20px;
+        }
+
+        /* Badges Section */
+        .badges-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+
+        .badge {
+            background-color: var(--secondary-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .badge-image {
+            width: 55px;
+            height: 40px;
+            margin-bottom: 10px;
+            /* Placeholder for a badge icon */
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .badge-name {
+            font-weight: bold;
+            color: var(--dark-text);
+        }
+
+        /* Calendar Section */
+        .calendar-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-nav button {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        .calendar-nav h3 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            gap: 5px;
+        }
+
+        .calendar-header {
+            font-weight: bold;
+            color: var(--dark-text);
+        }
+
+        .calendar-date {
+            padding: 10px;
+            border-radius: 5px;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .calendar-date.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Sidebar (Consistent) -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="momentum-logo.png" alt="Momentum Logo" class="logo-img">
+                <span class="logo-text">Momentum</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-btn">Progress Hub</a>
+                <a href="index2.html" class="nav-btn">Blue Print</a>
+                <a href="index3.html" class="nav-btn">Flow Zone</a>
+                <a href="index4.html" class="nav-btn active">Triumph</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content for Triumph Page -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Welcome to your Triumph!</h1>
+                <p>This is where you celebrate your victories and see how far you've come. Every completed streak and badge you've earned is a testament to your hard work and consistency. Use this page to look back on your achievements and feel motivated to keep climbing towards your next success.</p>
+            </header>
+
+            <div class="triumph-grid">
+                <!-- Badges Section -->
+                <div class="triumph-card badges-section">
+                    <h2>Upcoming Badges</h2>
+                    <div class="badges-container" id="badges-container">
+                        <!-- Badges will be added here dynamically by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Calendar Section -->
+                <div class="triumph-card calendar-section">
+                    <div class="calendar-nav">
+                        <button id="prevMonth">&lt;</button>
+                        <h3 id="currentMonthYear"></h3>
+                        <button id="nextMonth">&gt;</button>
+                    </div>
+                    <div class="calendar-grid">
+                        <span class="calendar-header">Mon</span>
+                        <span class="calendar-header">Tue</span>
+                        <span class="calendar-header">Wed</span>
+                        <span class="calendar-header">Thu</span>
+                        <span class="calendar-header">Fri</span>
+                        <span class="calendar-header">Sat</span>
+                        <span class="calendar-header">Sun</span>
+                        <!-- Dates will be added here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script4.js"></script>
+</body>
+</html>
