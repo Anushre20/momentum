@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentMonthYear.textContent = `${monthName} ${year}`;
 
         // Get the first day of the month and number of days in the month
-        const firstDayOfMonth = new Date(year, month, 1).getDay();
+        const firstDayOfMonth = (new Date(year, month, 1).getDay() + 6) % 7;
         const daysInMonth = new Date(year, month + 1, 0).getDate();
 
         // Clear previous dates
