@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeBtn = document.querySelector('.close-btn');
     const signupForm = document.getElementById('signupForm');
     const profileImageInput = document.getElementById('profileImage');
+    const profilePic = document.querySelector('.profile-pic');
     const fileNameSpan = document.getElementById('file-name');
 
     // Show the modal
@@ -25,13 +26,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Update file input label
-    profileImageInput.addEventListener('change', () => {
-        if (profileImageInput.files.length > 0) {
-            fileNameSpan.textContent = profileImageInput.files[0].name;
-        } else {
-            fileNameSpan.textContent = 'Upload Profile Image';
+    profileImageInput.addEventListener('change', (e) => {
+    if (e.target.files.length > 0) {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            profilePic.src = e.target.result;
         }
-    });
+        reader.readAsDataURL(file);
+        fileNameSpan.textContent = file.name;
+    } else {
+        fileNameSpan.textContent = 'Upload Profile Image';
+    }
+});
 
     // Handle form submission (placeholder)
     signupForm.addEventListener('submit', (e) => {
