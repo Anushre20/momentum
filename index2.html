@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="style1.css">
     <style>
         /* Specific styles for Blueprint page */
-        
         .main-content {
             padding: 40px;
         }
@@ -20,13 +19,24 @@
             color: var(--text-color);
             max-width: 800px;
         }
-
+        
         .todo-container {
             margin-top: 30px;
             background-color: var(--white);
             padding: 20px;
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .todo-item-header {
+            display: grid;
+            grid-template-columns: 30px 1fr 150px 120px;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            font-weight: bold;
+            color: var(--dark-text);
+            border-bottom: 2px solid var(--primary-color);
         }
 
         .todo-item {
@@ -54,6 +64,12 @@
             border: 1px solid var(--secondary-color);
             border-radius: 5px;
         }
+        
+        .reminders-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
 
         .reminders-btn {
             background-color: var(--primary-color);
@@ -67,6 +83,13 @@
 
         .reminders-btn:hover {
             background-color: #8a8c7e;
+        }
+        
+        .reminder-text {
+            font-size: 0.8em;
+            color: var(--primary-color);
+            margin-left: 10px;
+            white-space: nowrap;
         }
 
         /* Reminder Modal Styling */
@@ -106,8 +129,8 @@
             flex-direction: column;
             gap: 15px;
         }
-        .reminder-form input[type="number"] {
-            width: 100%;
+        .reminder-form input {
+            width: 95%;
             padding: 10px;
             border-radius: 5px;
             border: 1px solid var(--secondary-color);
@@ -151,7 +174,7 @@
             <div class="todo-container">
                 <div class="todo-item-header">
                     <span class="header-text">Check</span>
-                    <span class="header-text">Task</span>
+                    <span class="header-text"></span>
                     <span class="header-text">Deadline</span>
                     <span class="header-text">Set Reminder</span>
                 </div>
@@ -162,20 +185,24 @@
 
     <!-- Reminder Modal -->
     <div id="reminderModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <h2>Set Reminder</h2>
-            <form class="reminder-form">
-                <label for="reminder-hours">Number of study hours:</label>
-                <input type="number" id="reminder-hours" min="1" required>
-                <button type="submit">Set Reminder</button>
-            </form>
-            <div class="current-reminders">
-                <h3>Current Reminders:</h3>
-                <ul id="reminders-list"></ul>
-            </div>
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Set Reminder</h2>
+        <form class="reminder-form">
+            <label for="reminder-date">Date:</label>
+            <input type="date" id="reminder-date" required>
+
+            <label for="reminder-time">Time:</label>
+            <input type="time" id="reminder-time" required>
+
+            <button type="submit">Set Reminder</button>
+        </form>
+        <div class="current-reminders">
+            <h3>Current Reminders:</h3>
+            <ul id="reminders-list"></ul>
         </div>
     </div>
+</div>
 
     <script src="script2.js"></script>
 </body>
