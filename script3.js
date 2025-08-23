@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- Pomodoro Timer Logic ---
     const timerDisplay = document.querySelector('.timer-display');
+    const pauseList = document.querySelector('.pause-list');
     const startBtn = document.getElementById('startBtn');
     const pauseBtn = document.getElementById('pauseBtn');
     const resetBtn = document.getElementById('resetBtn');
@@ -19,6 +20,13 @@ document.addEventListener('DOMContentLoaded', () => {
         "Don't stop until you're proud."
     ];
 
+    function logPauseTime() {
+    const pauseTime = new Date();
+    const li = document.createElement('li');
+    li.textContent = `Paused at: ${pauseTime.toLocaleTimeString()}`;
+    pauseList.appendChild(li);
+    }
+
     function startTimer() {
         if (!timer) {
             timer = setInterval(updateTimer, 1000);
@@ -32,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         timer = null;
         startBtn.disabled = false;
         pauseBtn.disabled = true;
+        logPauseTime();
     }
 
     function resetTimer() {
